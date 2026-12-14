@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ipikorkalo.com — Pelipaja</title>
+  <meta name="description" content="Ilmari Korkalon selaimessa pelattavat pelit ja interaktiiviset kokeilut.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-wall" aria-hidden="true"></div>
+  <div class="bg-hearth" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="./" aria-label="ipikorkalo.com etusivu">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+              <rect x="2" y="2" width="12" height="10" fill="#5a3921"/>
+              <rect x="3" y="3" width="10" height="8" fill="#2c1a0e"/>
+              <rect x="4" y="6" width="8" height="2" fill="#f2c45a"/>
+              <rect x="3" y="6" width="2" height="1" fill="#ffd980"/>
+              <rect x="6" y="8" width="4" height="2" fill="#b88430"/>
+              <rect x="5" y="10" width="6" height="1" fill="#8f6322"/>
+              <rect x="7" y="4" width="2" height="1" fill="#ff9436"/>
+              <rect x="5" y="12" width="6" height="2" fill="#5a3921"/>
+              <rect x="6" y="13" width="4" height="1" fill="#2c1a0e"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ipikorkalo<span class="brand-tld">.com</span></span>
+            <span class="brand-tag">Pelipaja</span>
+          </span>
+        </a>
+
+        <a class="iron-btn" href="https://github.com/korkaloilmari" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <section class="hero-board">
+        <span class="rivet tl" aria-hidden="true"></span>
+        <span class="rivet tr" aria-hidden="true"></span>
+        <span class="rivet bl" aria-hidden="true"></span>
+        <span class="rivet br" aria-hidden="true"></span>
+
+        <div class="hero-inner">
+          <p class="eyebrow">Ilmari Korkalon kokoelma</p>
+          <h1>Pelit &amp; projektit</h1>
+          <div class="ornament" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges">
+              <rect x="7" y="2" width="2" height="12" fill="#d9a13b"/>
+              <rect x="2" y="7" width="12" height="2" fill="#d9a13b"/>
+              <rect x="5" y="5" width="6" height="6" fill="#ffd980"/>
+              <rect x="7" y="7" width="2" height="2" fill="#3a2314"/>
+            </svg>
+            <span></span>
+          </div>
+          <p class="lead">
+            Itse taottuja selainpelejä ja pieniä kokeiluja. Valitse teos alta ja hyppää
+            suoraan pelaamaan — ei latauksia, pelkkää klikkailua.
+          </p>
+
+          <div class="filters" role="tablist" aria-label="Suodata projekteja">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+              Kaikki <span class="count" id="count-all">0</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="peli">
+              Pelit <span class="count" id="count-peli">0</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="kokeilu">
+              Kokeilut <span class="count" id="count-kokeilu">0</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Ilmari Korkalo · <a href="https://github.com/korkaloilmari" target="_blank" rel="noopener noreferrer">github.com/korkaloilmari</a></p>
+    </footer>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

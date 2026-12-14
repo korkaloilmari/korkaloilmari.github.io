@@ -1,0 +1,534 @@
+:root {
+  --bg: #130c08;
+  --wood-dark: #21140d;
+  --wood: #2d1c12;
+  --wood-light: #472e1e;
+  --wood-hi: #6c4930;
+  --ink: #0b0604;
+  --parchment: #e7d5b3;
+  --parchment-dark: #cbb38a;
+  --gold: #f0be55;
+  --gold-bright: #ffe18f;
+  --gold-deep: #9c651c;
+  --text: #f3e6cf;
+  --text-muted: #c2ab8b;
+  --text-dim: #8a7358;
+  --font-pixel: "Silkscreen", ui-monospace, "Courier New", monospace;
+  --font-body: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "DejaVu Serif", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Kivimuuritausta ja lämmin ahjon hehku */
+.bg-wall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #160f0b;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 54px),
+    linear-gradient(180deg, #211711 0%, #140d09 60%, #0d0806 100%);
+}
+
+.bg-hearth {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 42% at 50% 8%, rgba(235, 132, 40, 0.2) 0%, rgba(160, 62, 16, 0.07) 48%, transparent 75%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(0, 0, 0, 0.65) 0%, transparent 70%);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kulmaniitit */
+.rivet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #f3d28c 0%, #9b7034 55%, #3b2410 100%);
+  border: 1px solid var(--ink);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rivet.tl { top: 6px; left: 6px; }
+.rivet.tr { top: 6px; right: 6px; }
+.rivet.bl { bottom: 6px; left: 6px; }
+.rivet.br { bottom: 6px; right: 6px; }
+
+/* Yläpalkki */
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-crest {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--wood);
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wood-hi),
+    inset -2px -2px 0 #140b06,
+    0 3px 0 rgba(0, 0, 0, 0.55);
+  image-rendering: pixelated;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-name {
+  font-family: var(--font-pixel);
+  font-size: 0.96rem;
+  color: var(--gold-bright);
+  text-shadow: 2px 2px 0 var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.brand-tld {
+  color: var(--text-muted);
+}
+
+.brand-tag {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.iron-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--text);
+  background: #332d29;
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #59504a,
+    inset -2px -2px 0 #1b1715,
+    0 3px 0 rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.iron-btn:hover {
+  filter: brightness(1.12);
+}
+
+.iron-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 #1b1715,
+    inset -2px -2px 0 #59504a;
+}
+
+/* Puukehyksinen otsikkotaulu */
+.hero-board {
+  position: relative;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 220, 170, 0.03) 0 18px, rgba(0, 0, 0, 0.08) 18px 20px),
+    linear-gradient(180deg, #362216 0%, #26170f 100%);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wood-hi),
+    inset -2px -2px 0 #120905,
+    0 0 0 1px #523824,
+    0 12px 32px rgba(0, 0, 0, 0.65);
+  padding: 28px 26px 24px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.hero-board h1 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.5rem, 4.2vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--gold-bright);
+  text-shadow:
+    3px 3px 0 var(--ink),
+    0 0 24px rgba(240, 174, 66, 0.25);
+  letter-spacing: 0.03em;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto;
+  max-width: 260px;
+}
+
+.ornament span {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8b6028, transparent);
+}
+
+.lead {
+  margin: 0 auto 22px;
+  max-width: 54ch;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* Suodatinnapit */
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.filter-btn {
+  appearance: none;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: #23160f;
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #3f291c,
+    inset -2px -2px 0 #120905;
+  padding: 8px 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  background: #2e1d13;
+}
+
+.filter-btn.is-active {
+  color: #1c1006;
+  background: linear-gradient(180deg, #f3ca68 0%, #cf9232 100%);
+  box-shadow:
+    inset 2px 2px 0 #fff0b3,
+    inset -2px -2px 0 #8a5614,
+    0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.filter-btn .count {
+  padding: 1px 5px;
+  font-size: 0.68rem;
+  background: rgba(0, 0, 0, 0.28);
+  color: inherit;
+}
+
+/* Pelikorttien ruudukko */
+main {
+  flex: 1;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  --card-btn-top: #ffd980;
+  --card-btn-mid: #dd9c34;
+  --card-btn-bot: #8c5514;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 224, 178, 0.025) 0 16px, rgba(0, 0, 0, 0.06) 16px 18px),
+    linear-gradient(180deg, #322015 0%, #24160e 100%);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wood-hi),
+    inset -2px -2px 0 #120905,
+    0 0 0 1px #4f3623,
+    0 12px 28px rgba(0, 0, 0, 0.65);
+  padding: 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 2px 2px 0 #865d3d,
+    inset -2px -2px 0 #120905,
+    0 0 0 1px #7c5632,
+    0 16px 36px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(240, 174, 66, 0.14);
+}
+
+/* Pikselikansikuva upotetussa kehyksessä */
+.card-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #0d0806;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 220, 168, 0.12),
+    0 2px 0 rgba(255, 220, 168, 0.12);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1f1308;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 1px 1px 0 #fff7e2,
+    inset -1px -1px 0 #a3885d,
+    2px 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Kortin tekstiosa pergamenttitaustalla */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background:
+    linear-gradient(180deg, #ecdcc0 0%, #dfcaa4 100%);
+  color: #24160b;
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #fbf1dc,
+    inset -2px -2px 0 #b89b70;
+  padding: 15px 16px 16px;
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: #261508;
+}
+
+.card-subtitle {
+  margin: 3px 0 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #7d4512;
+  letter-spacing: 0.01em;
+}
+
+.card-desc {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #3a2616;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.card-tags li {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  color: #4b311b;
+  padding: 3px 7px;
+  background: rgba(94, 58, 24, 0.12);
+  border: 1px solid rgba(94, 58, 24, 0.34);
+}
+
+/* Toimintanapit */
+.card-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.btn-play {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  color: #1b0f05;
+  background: linear-gradient(180deg, var(--card-btn-top) 0%, var(--card-btn-mid) 100%);
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 250, 224, 0.75),
+    inset -2px -2px 0 var(--card-btn-bot),
+    0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: filter 0.12s ease, transform 0.08s ease;
+}
+
+.btn-play:hover {
+  filter: brightness(1.08);
+}
+
+.btn-play:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 var(--card-btn-bot),
+    inset -2px -2px 0 rgba(255, 250, 224, 0.5);
+}
+
+.btn-repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: #f0e1c4;
+  background: linear-gradient(180deg, #4b382a 0%, #312319 100%);
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #6f5642,
+    inset -2px -2px 0 #1b120c,
+    0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: filter 0.12s ease, transform 0.08s ease;
+}
+
+.btn-repo:hover {
+  filter: brightness(1.14);
+}
+
+.btn-repo:active {
+  transform: translateY(2px);
+}
+
+/* Alatunniste */
+.site-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 2px solid rgba(110, 76, 46, 0.35);
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  text-align: center;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.site-footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 18px 14px 32px;
+  }
+
+  .hero-board {
+    padding: 22px 16px 20px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
