@@ -255,6 +255,169 @@
         <rect x="78" y="28" width="1" height="1" fill="#fde047"/>
       </svg>
     `,
+    radar: `
+      <svg viewBox="0 0 96 54" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Kylmän sodan CRT-komentokonsoli, taktinen kartta ja oskilloskooppi">
+        <!-- Konsolin metallirunko -->
+        <rect width="96" height="54" fill="#0b120e"/>
+        <rect x="1" y="1" width="94" height="52" fill="#15211b"/>
+        <rect x="2" y="2" width="92" height="50" fill="#101a15"/>
+        <!-- Niitit -->
+        <g fill="#354d40">
+          <rect x="2" y="2" width="1" height="1"/>
+          <rect x="93" y="2" width="1" height="1"/>
+          <rect x="2" y="51" width="1" height="1"/>
+          <rect x="93" y="51" width="1" height="1"/>
+        </g>
+
+        <!-- Vasen CRT-karttanäyttö -->
+        <rect x="4" y="4" width="55" height="46" fill="#060f0a"/>
+        <rect x="5" y="5" width="53" height="44" fill="#07170e"/>
+        <!-- Karttaruudukko -->
+        <g fill="#0e2c1c">
+          <rect x="15" y="5" width="1" height="44"/>
+          <rect x="26" y="5" width="1" height="44"/>
+          <rect x="37" y="5" width="1" height="44"/>
+          <rect x="48" y="5" width="1" height="44"/>
+          <rect x="5" y="15" width="53" height="1"/>
+          <rect x="5" y="26" width="53" height="1"/>
+          <rect x="5" y="37" width="53" height="1"/>
+        </g>
+
+        <!-- Joki ja silta -->
+        <g fill="#0c343d">
+          <rect x="31" y="5" width="5" height="12"/>
+          <rect x="29" y="17" width="5" height="11"/>
+          <rect x="27" y="28" width="5" height="10"/>
+          <rect x="25" y="38" width="5" height="11"/>
+        </g>
+        <g fill="#16515e" opacity="0.7">
+          <rect x="33" y="6" width="1" height="10"/>
+          <rect x="31" y="18" width="1" height="9"/>
+          <rect x="29" y="29" width="1" height="8"/>
+          <rect x="27" y="39" width="1" height="9"/>
+        </g>
+        <!-- Tie ja silta -->
+        <g fill="#2b573b">
+          <rect x="5" y="24" width="23" height="2"/>
+          <rect x="35" y="24" width="23" height="2"/>
+        </g>
+        <rect x="28" y="23" width="7" height="4" fill="#3f6e4f"/>
+        <rect x="28" y="24" width="7" height="2" fill="#59916b"/>
+
+        <!-- TDOA-kolmiomittauslinjat -->
+        <g fill="#1f6b41">
+          <rect x="14" y="12" width="1" height="1"/>
+          <rect x="16" y="13" width="1" height="1"/>
+          <rect x="18" y="13" width="1" height="1"/>
+          <rect x="20" y="14" width="1" height="1"/>
+          <rect x="22" y="14" width="1" height="1"/>
+          <rect x="24" y="15" width="1" height="1"/>
+          <rect x="44" y="39" width="1" height="1"/>
+          <rect x="45" y="36" width="1" height="1"/>
+          <rect x="46" y="33" width="1" height="1"/>
+          <rect x="46" y="30" width="1" height="1"/>
+          <rect x="47" y="27" width="1" height="1"/>
+          <rect x="47" y="24" width="1" height="1"/>
+          <rect x="47" y="21" width="1" height="1"/>
+          <rect x="47" y="18" width="1" height="1"/>
+        </g>
+        <!-- Tutkakaari kohteen ympärillä -->
+        <g fill="#ef4444" opacity="0.45">
+          <rect x="43" y="9" width="7" height="1"/>
+          <rect x="43" y="19" width="7" height="1"/>
+          <rect x="41" y="11" width="1" height="7"/>
+          <rect x="51" y="11" width="1" height="7"/>
+          <rect x="42" y="10" width="1" height="1"/>
+          <rect x="50" y="10" width="1" height="1"/>
+          <rect x="42" y="18" width="1" height="1"/>
+          <rect x="50" y="18" width="1" height="1"/>
+        </g>
+        <!-- Vihollisen tykistökohde (punainen X) -->
+        <rect x="44" y="12" width="1" height="1" fill="#ff5c5c"/>
+        <rect x="48" y="12" width="1" height="1" fill="#ff5c5c"/>
+        <rect x="45" y="13" width="3" height="3" fill="#dc2626"/>
+        <rect x="46" y="14" width="1" height="1" fill="#fecaca"/>
+        <rect x="44" y="16" width="1" height="1" fill="#ff5c5c"/>
+        <rect x="48" y="16" width="1" height="1" fill="#ff5c5c"/>
+
+        <!-- Seismiset anturit tiellä (keltainen) -->
+        <rect x="17" y="23" width="3" height="3" fill="#facc15" opacity="0.3"/>
+        <rect x="18" y="24" width="1" height="1" fill="#fef08a"/>
+        <rect x="38" y="23" width="3" height="3" fill="#facc15" opacity="0.3"/>
+        <rect x="39" y="24" width="1" height="1" fill="#fef08a"/>
+
+        <!-- Akustiset mikrofonit (syaani kolmio) -->
+        <rect x="11" y="10" width="3" height="3" fill="#22d3ee" opacity="0.35"/>
+        <rect x="12" y="11" width="1" height="1" fill="#a5f3fc"/>
+        <rect x="13" y="39" width="3" height="3" fill="#22d3ee" opacity="0.35"/>
+        <rect x="14" y="40" width="1" height="1" fill="#a5f3fc"/>
+        <rect x="42" y="39" width="3" height="3" fill="#22d3ee" opacity="0.35"/>
+        <rect x="43" y="40" width="1" height="1" fill="#a5f3fc"/>
+
+        <!-- Oikea oskilloskooppinäyttö -->
+        <rect x="62" y="4" width="30" height="31" fill="#040b07"/>
+        <rect x="63" y="5" width="28" height="29" fill="#06140c"/>
+        <!-- Oskilloskoopin apuviivat -->
+        <g fill="#0d291a">
+          <rect x="63" y="11" width="28" height="1"/>
+          <rect x="63" y="20" width="28" height="1"/>
+          <rect x="63" y="28" width="28" height="1"/>
+          <rect x="72" y="5" width="1" height="29"/>
+          <rect x="82" y="5" width="1" height="29"/>
+        </g>
+
+        <!-- Kanava 1: Seisminen aalto (keltainen) -->
+        <g fill="#facc15">
+          <rect x="64" y="11" width="7" height="1"/>
+          <rect x="71" y="9" width="1" height="3"/>
+          <rect x="72" y="7" width="1" height="6"/>
+          <rect x="73" y="10" width="1" height="4"/>
+          <rect x="74" y="9" width="1" height="3"/>
+          <rect x="75" y="11" width="15" height="1"/>
+        </g>
+        <rect x="72" y="8" width="1" height="2" fill="#fef9c3"/>
+
+        <!-- Kanava 2: Mikrofoni A (vihreä) -->
+        <g fill="#4ade80">
+          <rect x="64" y="20" width="11" height="1"/>
+          <rect x="75" y="18" width="1" height="4"/>
+          <rect x="76" y="15" width="1" height="8"/>
+          <rect x="77" y="17" width="1" height="6"/>
+          <rect x="78" y="19" width="1" height="3"/>
+          <rect x="79" y="20" width="11" height="1"/>
+        </g>
+        <rect x="76" y="16" width="1" height="3" fill="#dcfce7"/>
+
+        <!-- Kanava 3: Mikrofoni B (syaani, viivästynyt piikki) -->
+        <g fill="#22d3ee">
+          <rect x="64" y="28" width="17" height="1"/>
+          <rect x="81" y="26" width="1" height="4"/>
+          <rect x="82" y="24" width="1" height="7"/>
+          <rect x="83" y="26" width="1" height="4"/>
+          <rect x="84" y="28" width="6" height="1"/>
+        </g>
+        <rect x="82" y="25" width="1" height="2" fill="#cffafe"/>
+
+        <!-- Alaoikean komentopaneeli -->
+        <rect x="62" y="38" width="30" height="12" fill="#0d1712"/>
+        <rect x="63" y="39" width="28" height="10" fill="#17261f"/>
+        <!-- Säätimet -->
+        <rect x="65" y="41" width="5" height="5" fill="#0c1410"/>
+        <rect x="66" y="42" width="3" height="3" fill="#2c4237"/>
+        <rect x="67" y="42" width="1" height="1" fill="#86efac"/>
+        <rect x="72" y="41" width="5" height="5" fill="#0c1410"/>
+        <rect x="73" y="42" width="3" height="3" fill="#2c4237"/>
+        <rect x="74" y="43" width="1" height="1" fill="#fde047"/>
+        <!-- Tilaledit -->
+        <rect x="65" y="47" width="2" height="1" fill="#4ade80"/>
+        <rect x="69" y="47" width="2" height="1" fill="#facc15"/>
+        <rect x="73" y="47" width="2" height="1" fill="#ef4444"/>
+        <!-- Tykistön laukaisupainike -->
+        <rect x="80" y="41" width="9" height="6" fill="#450a0a"/>
+        <rect x="81" y="41" width="7" height="5" fill="#dc2626"/>
+        <rect x="81" y="41" width="7" height="1" fill="#fca5a5"/>
+      </svg>
+    `,
     default: `
       <svg viewBox="0 0 96 54" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Peli">
         <rect width="96" height="54" fill="#211610"/>
